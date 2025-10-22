@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Militaires</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f4; /* fond clair */
+            font-family: 'Roboto', sans-serif;
+            color: #2e2e2e;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #234029; /* dark-green */
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #3cb371;
+            object-fit: cover;
+        }
+
+        .logo span {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f5f5f5;
+        }
+
+        .admin-link {
+            background: #28a745;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .admin-link:hover {
+            background: #1e7e34;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 25px 0;
+            color: #234029;
+            font-family:'Baskerville Old Face', 'BroadwayRosewood Std Regular', 'Old English Text MT';
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .militaire-list {
+            width: 90%;
+            margin: auto;
+            padding-bottom: 30px;
+        }
+
+        .militaire-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #234029; /* dark-green */
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .militaire-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .militaire-photo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #3cb371;
+        }
+
+        .militaire-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .militaire-text strong {
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .militaire-text span {
+            font-size: 13px;
+            color: #e0e0e0;
+        }
+
+        .militaire-actions a {
+            text-decoration: none;
+            color: #5cbf88;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .militaire-actions a:hover {
+            color: #7dd9a3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'REGEN:index' %}" class="logo">
+            <img src="{% static 'images/logo1.jpg' %}" alt="Logo Ministère de la Défense">
+            <span>21e Régiment du Génie Militaire</span>
+        </a>
+        <a href="/admin/" class="admin-link">Admin</a>
+    </header>
+
+    <h1>Personnel Militaire</h1>
+
+    <div class="militaire-list">
+        {% for m in militaires %}
+            <div class="militaire-card">
+                <div class="militaire-info">
+                    {% if m.photo_de_profil %}
+                        <img src="{{ m.photo_de_profil.url }}" alt="Photo de {{ m.nomComplet }}" class="militaire-photo">
+                    {% else %}
+                        <img src="{% static 'images/logo1.jpg' %}" alt="Avatar" class="militaire-photo">
+                    {% endif %}
+
+                    <div class="militaire-text">
+                        <strong><a href="{% url 'REGEN:militaire_detail' m.pk %}" style="color:#fff; text-decoration:none;">{{ m.nomComplet }}</a></strong>
+                        <span>Grade : {{ m.grade }}</span>
+                        <span>Position : {{ m.positionADMIN }}</span>
+                        <span>Niveau : {{ m.niveauFonct }}</span>
+                    </div>
+                </div>
+                <div class="militaire-actions">
+                    <a href="{% url 'REGEN:PDF' m.pk %}" target="_blank">Imprimer</a>
+                </div>
+            </div>
+        {% empty %}
+            <p style="text-align:center; color:#777;">Aucun militaire enregistré.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

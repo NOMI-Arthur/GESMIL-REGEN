@@ -1,0 +1,64 @@
+/* Fond du sidebar */
+.main-sidebar,
+.main-sidebar .sidebar,
+.main-sidebar .nav-sidebar,
+.main-sidebar .nav-item,
+.main-sidebar .nav-link,
+.main-sidebar .user-panel,
+.main-sidebar .brand-link {
+    background-color: #234029 !important;
+    color: #f5f5f5 !important;
+}
+
+/* Liens */
+.main-sidebar .nav-link {
+    color: #f5f5f5 !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.main-sidebar .nav-link:hover,
+.main-sidebar .nav-link.active {
+    background-color: #2e5939 !important;
+    color: #ffffff !important;
+}
+
+/* Titres */
+.main-sidebar .nav-title {
+    color: #cfcfcf !important;
+}
+
+/* Icônes */
+.main-sidebar .nav-icon {
+    color: #a0d6b4 !important;
+}
+
+/* Style pour les groupes ajoutés par JS */
+.jz-group-heading {
+    list-style: none;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    padding: 6px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.jz-group-title {
+    display: block;
+    color: #cfead6;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+fieldset.module {
+    border: 1px solid #0b3d2e;
+    background-color: #ffffff !important;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+h2, .inline-group h2 {
+    color: #b5cbb7;
+}
+/* === Amélioration des inlines dans l'admin === */
+.inline-related td {
+    max-width: 400px;
+    word-wrap: break-word;
+    white-space: normal;
+}
